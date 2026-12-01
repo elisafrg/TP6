@@ -63,6 +63,10 @@ public class TicketMachine {
 	 * @throws IllegalArgumentException if amount is not positive
 	 */
 	public void insertMoney(int amount) {
+		if( amount <= 0) {
+			throw new IllegalArgumentException("Montant négatif" + amount) ;
+			}
+
 		balance = balance + amount;
 	}
 
@@ -71,9 +75,12 @@ public class TicketMachine {
 	 *
 	 * @return the balance
 	 */
+
 	public int refund() {
-		System.out.println("Je vous rends : " + balance + " centimes");
-		return balance;
+		int aretourne = balance ;
+		balance = 0 ;
+		System.out.println("Je vous rends : " + aretourne + " centimes");
+		return aretourne;
 	}
 
 	/**

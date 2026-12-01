@@ -89,4 +89,42 @@ class TicketMachineTest {
 		assertEquals(true, printed, "Le ticket doit être imprimé");
 		assertEquals(PRICE, machine.getTotal(), "Le total doit correspondre au prix du ticket imprimé");
 	}
+	@Test
+		// S7 : refund() rend correctement la monnaie
+	void refundReturnsCurrentBalance() {
+		// GIVEN : un client insère 30 puis 40 (soit 70) pour un ticket à 50
+		machine.insertMoney(30);
+		machine.insertMoney(40);
+
+		// WHEN : on demande le remboursement
+		int refunded = machine.refund();
+
+		// THEN : refund() retourne la balance courante
+		assertEquals(70, refunded, "refund() doit retourner le montant de la balance");
+	}
+	@Test
+		// S8 : refund() remet la balance à zéro
+	void refundResetsBalanceToZero() {
+		// GIVEN : de l'argent a été inséré
+		machine.insertMoney(PRICE);
+
+		// WHEN : on appelle refund()
+		machine.refund();
+
+		// THEN : la balance est remise à 0
+		assertEquals(0, machine.getBalance(), "La balance doit être remise à 0 après refund()");
+	}
+
+	@Test
+		// S9 : on ne peut pas insérer un montant négatif
+	void insertMoneyRejectsNegativeAmount() {
+		boolean exceptionThrown = false;
+		try {
+			machine.insertMoney(-10);
+		} catch (IllegalArgumentException e) {
+			exceptionThrown = true;
+		}
+		assertEquals(true, exceptionThrown, "Une IllegalArgumentException aurait dû être levée");
+		assertEquals(0, machine.getBalance(), "La balance doit rester à 0");
+	}
 }
