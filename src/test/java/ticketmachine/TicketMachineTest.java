@@ -48,7 +48,7 @@ class TicketMachineTest {
 	}
 
 	@Test
-		// S4 : on n'imprime pas le ticket si le montant inséré est insuffisant
+		// S4 : on n'imprime pas le ticket si le montant inséré est suffisant
 	void doPrintTicketIfBalanceIsSufficient() {
 		// GIVEN : une machine avec un prix de 50, on insère un montant insuffisant
 		machine.insertMoney(60);
@@ -60,4 +60,33 @@ class TicketMachineTest {
 		assertEquals(true, printed, "Le ticket doit être imprimé si le montant est suffisant");
 	}
 
+	@Test
+		// S5 : quand on imprime un ticket la balance est décrémenté du prix du ticket
+	void balancedecremente() {
+		// GIVEN : une machine avec un prix de 50, on insère un montant suffisant
+		machine.insertMoney(60);
+
+		// WHEN : on regarde la balance
+		machine.printTicket();
+		int b = machine.getBalance();
+
+		// THEN : la balance est changé lorsque le montant est suffisant
+		assertEquals(10, b, "La balance est décrémenté");
+	}
+	@Test
+		// S6 : le montant collecté est mis à jour quand on imprime un ticket (pas avant)
+	void totalIsUpdatedOnlyWhenTicketIsPrinted() {
+		// GIVEN : une machine avec un prix de 70
+		machine.insertMoney(PRICE+20);
+
+		// Avant impression, le total collecté doit rester à 0
+		assertEquals(0, machine.getTotal(), "Le total ne doit pas changer lors de l'insertion");
+
+		// WHEN : on imprime le ticket
+		boolean printed = machine.printTicket();
+
+		// THEN : le ticket est imprimé et le total augmente du prix du ticket
+		assertEquals(true, printed, "Le ticket doit être imprimé");
+		assertEquals(PRICE, machine.getTotal(), "Le total doit correspondre au prix du ticket imprimé");
+	}
 }
