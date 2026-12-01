@@ -15,16 +15,16 @@ class TicketMachineTest {
 	}
 
 	@Test
-	// On vérifie que le prix affiché correspond au paramètre passé lors de
-	// l'initialisation
-	// S1 : le prix affiché correspond à l’initialisation.
+		// On vérifie que le prix affiché correspond au paramètre passé lors de
+		// l'initialisation
+		// S1 : le prix affiché correspond à l’initialisation.
 	void priceIsCorrectlyInitialized() {
 		// Paramètres : valeur attendue, valeur effective, message si erreur
 		assertEquals(PRICE, machine.getPrice(), "Initialisation incorrecte du prix");
 	}
 
 	@Test
-	// S2 : la balance change quand on insère de l’argent
+		// S2 : la balance change quand on insère de l’argent
 	void insertMoneyChangesBalance() {
 		// GIVEN : une machine vierge (initialisée dans @BeforeEach)
 		// WHEN On insère de l'argent
@@ -73,11 +73,12 @@ class TicketMachineTest {
 		// THEN : la balance est changé lorsque le montant est suffisant
 		assertEquals(10, b, "La balance est décrémenté");
 	}
+
 	@Test
 		// S6 : le montant collecté est mis à jour quand on imprime un ticket (pas avant)
 	void totalIsUpdatedOnlyWhenTicketIsPrinted() {
 		// GIVEN : une machine avec un prix de 70
-		machine.insertMoney(PRICE+20);
+		machine.insertMoney(PRICE + 20);
 
 		// Avant impression, le total collecté doit rester à 0
 		assertEquals(0, machine.getTotal(), "Le total ne doit pas changer lors de l'insertion");
@@ -89,6 +90,7 @@ class TicketMachineTest {
 		assertEquals(true, printed, "Le ticket doit être imprimé");
 		assertEquals(PRICE, machine.getTotal(), "Le total doit correspondre au prix du ticket imprimé");
 	}
+
 	@Test
 		// S7 : refund() rend correctement la monnaie
 	void refundReturnsCurrentBalance() {
@@ -102,6 +104,7 @@ class TicketMachineTest {
 		// THEN : refund() retourne la balance courante
 		assertEquals(70, refunded, "refund() doit retourner le montant de la balance");
 	}
+
 	@Test
 		// S8 : refund() remet la balance à zéro
 	void refundResetsBalanceToZero() {
@@ -126,5 +129,17 @@ class TicketMachineTest {
 		}
 		assertEquals(true, exceptionThrown, "Une IllegalArgumentException aurait dû être levée");
 		assertEquals(0, machine.getBalance(), "La balance doit rester à 0");
+	}
+
+	@Test
+		// S10 : on ne peut pas créer de machine qui délivre des tickets dont le prix est négatif
+	void constructorRejectsNegativePrice() {
+		boolean exceptionThrown = false;
+		try {
+			new TicketMachine(-20);
+		} catch (IllegalArgumentException e) {
+			exceptionThrown = true;
+		}
+		assertEquals(true, exceptionThrown, "Une IllegalArgumentException aurait dû être levée pour un prix négatif");
 	}
 }
